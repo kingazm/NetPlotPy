@@ -16,7 +16,7 @@ class DrawMode(Enum):
     DEFAULT = "default"
 
 
-def draw(model: nn.Module, path: str = "example.png", mode: DrawMode = DrawMode.DEFAULT) -> None:
+def draw(model: nn.Module, path: str, mode: DrawMode = DrawMode.DEFAULT) -> None:
     """Render a PyTorch model as a node graph and save it to a PNG file.
 
     Args:
