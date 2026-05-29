@@ -70,7 +70,9 @@ class LayeredGraph(Graph):
 
     def connect_sequential(self) -> None:
         if self.edges:
-            raise RuntimeError("connect_sequential() has already been called on this graph")
+            raise RuntimeError(
+                "connect_sequential() has already been called on this graph"
+            )
         for curr, nxt in zip(self.layers, self.layers[1:]):
             for src in curr:
                 for dst in nxt:

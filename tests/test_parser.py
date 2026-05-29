@@ -5,7 +5,9 @@ from NetPlotPy.parser import parse
 
 
 def _linear_chain(*sizes: int) -> nn.Sequential:
-    return nn.Sequential(*[nn.Linear(sizes[i], sizes[i + 1]) for i in range(len(sizes) - 1)])
+    return nn.Sequential(
+        *[nn.Linear(sizes[i], sizes[i + 1]) for i in range(len(sizes) - 1)]
+    )
 
 
 class TestParse:
@@ -36,7 +38,8 @@ class TestParse:
 
     def test_empty_model_raises(self):
         class Empty(nn.Module):
-            def forward(self, x): return x
+            def forward(self, x):
+                return x
 
         with pytest.raises(ValueError, match="no supported layers"):
             parse(Empty())

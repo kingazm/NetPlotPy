@@ -26,14 +26,14 @@ class TestHierarchicalLayout:
         g = _graph(2)
         HierarchicalLayout(y_spacing=4.0).apply(g)
         assert g.layers[0][0].y == -2.0
-        assert g.layers[0][1].y ==  2.0
+        assert g.layers[0][1].y == 2.0
 
     def test_three_node_layer_is_symmetric_around_zero(self):
         g = _graph(3)
         HierarchicalLayout(y_spacing=4.0).apply(g)
         assert g.layers[0][0].y == -4.0
-        assert g.layers[0][1].y ==  0.0
-        assert g.layers[0][2].y ==  4.0
+        assert g.layers[0][1].y == 0.0
+        assert g.layers[0][2].y == 4.0
 
     def test_custom_spacing_is_applied(self):
         g = _graph(1, 1)

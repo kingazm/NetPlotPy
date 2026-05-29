@@ -1,6 +1,6 @@
 from enum import Enum
 import torch.nn as nn
-from .parser import parse, register_layer_parser
+from .parser import parse
 from .layout import HierarchicalLayout
 from .renderer import render
 
@@ -13,6 +13,7 @@ class DrawMode(Enum):
     Attributes:
         DEFAULT: Basic node graph with no special styling.
     """
+
     DEFAULT = "default"
 
 
@@ -28,7 +29,9 @@ def draw(model: nn.Module, path: str, mode: DrawMode = DrawMode.DEFAULT) -> None
         ValueError: If mode is not a DrawMode value, or if the model contains unsupported layer types.
     """
     if not isinstance(mode, DrawMode):
-        raise ValueError(f"Unsupported mode '{mode}'. Available modes: {list(DrawMode)}.")
+        raise ValueError(
+            f"Unsupported mode '{mode}'. Available modes: {list(DrawMode)}."
+        )
     graph = parse(model)
     HierarchicalLayout().apply(graph)
     render(graph, path)

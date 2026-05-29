@@ -40,16 +40,43 @@ def _save(fig, path: str) -> None:
     print(f"Plot saved to {path}")
 
 
-def _draw_node(ax: matplotlib.axes.Axes, cx: float, cy: float, r: float, label: str,
-               fc="white", ec="#444", lw=1.2, fontsize=11) -> None:
+def _draw_node(
+    ax: matplotlib.axes.Axes,
+    cx: float,
+    cy: float,
+    r: float,
+    label: str,
+    fc="white",
+    ec="#444",
+    lw=1.2,
+    fontsize=11,
+) -> None:
     circle = plt.Circle((cx, cy), r, fc=fc, ec=ec, linewidth=lw, zorder=3)
     ax.add_patch(circle)
-    ax.text(cx, cy, label, ha="center", va="center",
-            fontsize=fontsize, zorder=4, fontfamily="monospace")
+    ax.text(
+        cx,
+        cy,
+        label,
+        ha="center",
+        va="center",
+        fontsize=fontsize,
+        zorder=4,
+        fontfamily="monospace",
+    )
 
 
-def _draw_arrow(ax: matplotlib.axes.Axes, x1: float, y1: float, x2: float, y2: float,
-                r=0, color="#555", lw=1.5, style="->", alpha=1.0) -> None:
+def _draw_arrow(
+    ax: matplotlib.axes.Axes,
+    x1: float,
+    y1: float,
+    x2: float,
+    y2: float,
+    r=0,
+    color="#555",
+    lw=1.5,
+    style="->",
+    alpha=1.0,
+) -> None:
     if r > 0:
         dx, dy = x2 - x1, y2 - y1
         dist = math.hypot(dx, dy)
@@ -57,8 +84,10 @@ def _draw_arrow(ax: matplotlib.axes.Axes, x1: float, y1: float, x2: float, y2: f
         x1, y1 = x1 + ux * r, y1 + uy * r
         x2, y2 = x2 - ux * r, y2 - uy * r
     ax.annotate(
-        "", xy=(x2, y2), xytext=(x1, y1),
-        arrowprops=dict(arrowstyle=style, color=color,
-                        lw=lw, shrinkA=0, shrinkB=0),
-        alpha=alpha, zorder=2,
+        "",
+        xy=(x2, y2),
+        xytext=(x1, y1),
+        arrowprops=dict(arrowstyle=style, color=color, lw=lw, shrinkA=0, shrinkB=0),
+        alpha=alpha,
+        zorder=2,
     )

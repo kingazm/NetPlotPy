@@ -63,7 +63,7 @@ class TestLayeredGraph:
         g = LayeredGraph()
         g.add_layer(2)
         g.nodes[0].x, g.nodes[0].y = 0.0, -4.0
-        g.nodes[1].x, g.nodes[1].y = 4.0,  4.0
+        g.nodes[1].x, g.nodes[1].y = 4.0, 4.0
         b = g.bounds
         assert b.x_min == 0.0 and b.x_max == 4.0
         assert b.y_min == -4.0 and b.y_max == 4.0
