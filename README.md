@@ -2,7 +2,11 @@
 
 Visualize PyTorch neural networks as node graphs exported to PNG.
 
-![MLP example](mlp_example.png)
+## Examples
+
+| `examples/001.py` — custom `nn.Module` | `examples/002.py` — `nn.Sequential` |
+|---|---|
+| ![001 example](examples/001_example_graph.png) | ![002 example](examples/002_example_graph.png) |
 
 ## Install
 
@@ -32,9 +36,15 @@ draw(model, "output.png")
 
 ## Supported layers
 
+Currently supported:
+
 | Layer | Notes |
 |-------|-------|
 | `nn.Linear` | Input and output nodes are drawn per feature |
+
+`nn.Sequential` is supported as the top-level container when all its children are supported layers.
+
+Broader layer support (activations, conv, recurrent) is planned. Until then, unsupported layer types raise a `ValueError` at runtime.
 
 ## Extending with custom layers
 
@@ -56,11 +66,12 @@ The parser receives the module and the graph being built. It should call `graph.
 
 ## Docs
 
-Generate and open locally:
+Generated docs are in `docs/`. To regenerate:
 
 ```bash
 pdoc NetPlotPy -o docs/
-open docs/NetPlotPy.html
+xdg-open docs/NetPlotPy.html   # Linux
+open docs/NetPlotPy.html        # macOS
 ```
 
 ## Running tests
