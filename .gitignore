@@ -21,10 +21,6 @@ env/
 .coverage
 htmlcov/
 
-# Generated graph output
-*.png
-*.svg
-
 # IDE
 .idea/
 .vscode/
