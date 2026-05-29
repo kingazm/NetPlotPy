@@ -10,11 +10,15 @@ Visualize PyTorch neural networks as node graphs exported to PNG.
 
 ## Install
 
+> PyPI release coming soon! For now, install locally:
+
 ```bash
-pip install NetPlotPy
+git clone https://github.com/kingazm/NetPlotPy.git
+cd NetPlotPy
+pip install -e .
 ```
 
-For local development:
+For development (includes pytest, pdoc, pre-commit):
 
 ```bash
 pip install -e ".[dev]"
