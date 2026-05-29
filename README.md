@@ -10,6 +10,12 @@ Visualize PyTorch neural networks as node graphs exported to PNG.
 pip install NetPlotPy
 ```
 
+For local development:
+
+```bash
+pip install -e ".[dev]"
+```
+
 ## Quick start
 
 ```python
@@ -47,6 +53,15 @@ register_layer_parser(nn.Conv2d, parse_conv2d)
 ```
 
 The parser receives the module and the graph being built. It should call `graph.add_layer(n)` for the input size and return the output size as an `int`.
+
+## Docs
+
+Generate and open locally:
+
+```bash
+pdoc NetPlotPy -o docs/
+open docs/NetPlotPy.html
+```
 
 ## Running tests
 
