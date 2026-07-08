@@ -1,5 +1,6 @@
 import pytest
-from NetPlotPy.models import Node, Bounds, LayeredGraph
+
+from NetPlotPy.models import Bounds, LayeredGraph, Node
 
 
 class TestBounds:

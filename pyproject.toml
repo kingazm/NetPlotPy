@@ -22,3 +22,10 @@ dev = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["NetPlotPy"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

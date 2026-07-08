@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 from dataclasses import dataclass, field
+from itertools import pairwise
 
 
 @dataclass
@@ -73,7 +75,7 @@ class LayeredGraph(Graph):
             raise RuntimeError(
                 "connect_sequential() has already been called on this graph"
             )
-        for curr, nxt in zip(self.layers, self.layers[1:]):
+        for curr, nxt in pairwise(self.layers):
             for src in curr:
                 for dst in nxt:
                     self.edges.append(Edge(src, dst))

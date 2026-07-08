@@ -1,4 +1,5 @@
 import torch.nn as nn
+
 from NetPlotPy import draw
 
 model = nn.Sequential(

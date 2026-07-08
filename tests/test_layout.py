@@ -1,5 +1,5 @@
-from NetPlotPy.models import LayeredGraph
 from NetPlotPy.layout import HierarchicalLayout
+from NetPlotPy.models import LayeredGraph
 
 
 def _graph(*layer_sizes: int) -> LayeredGraph:

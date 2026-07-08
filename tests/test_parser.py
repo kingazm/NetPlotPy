@@ -1,5 +1,6 @@
 import pytest
 import torch.nn as nn
+
 from NetPlotPy.models import LayeredGraph
 from NetPlotPy.parser import parse
 
@@ -20,7 +21,7 @@ class TestParse:
 
     def test_layer_sizes(self):
         graph = parse(_linear_chain(3, 4, 2))
-        assert [len(l) for l in graph.layers] == [3, 4, 2]
+        assert [len(layer) for layer in graph.layers] == [3, 4, 2]
 
     def test_edge_count(self):
         graph = parse(_linear_chain(3, 4, 2))
@@ -28,7 +29,7 @@ class TestParse:
 
     def test_single_layer_model(self):
         graph = parse(_linear_chain(2, 5))
-        assert [len(l) for l in graph.layers] == [2, 5]
+        assert [len(layer) for layer in graph.layers] == [2, 5]
         assert len(graph.edges) == 10
 
     def test_unsupported_layer_type_raises(self):

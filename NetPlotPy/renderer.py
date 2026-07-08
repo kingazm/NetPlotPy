@@ -1,7 +1,9 @@
 import math
-import matplotlib.pyplot as plt
+
 import matplotlib.axes
-from .models import Graph, Node, Edge
+import matplotlib.pyplot as plt
+
+from .models import Edge, Graph, Node
 
 _MARGIN = 2.0
 _SCALE = 0.5  # inches per data unit

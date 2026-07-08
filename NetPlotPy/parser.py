@@ -1,5 +1,7 @@
+from collections.abc import Callable
+
 import torch.nn as nn
-from typing import Callable
+
 from .models import LayeredGraph
 
 LayerParser = Callable[[nn.Module, LayeredGraph], int]
