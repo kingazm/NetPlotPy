@@ -60,15 +60,20 @@ class Graph:
     def bounds(self) -> Bounds:
         return Bounds.from_nodes(self.nodes)
 
+@dataclass
+class Layer:
+    nodes: list[Node] = field(default_factory=list)
+    label: str = ""
+
 
 @dataclass
 class LayeredGraph(Graph):
-    layers: list[list[Node]] = field(default_factory=list)
+    layers: list[Layer] = field(default_factory=list)
 
-    def add_layer(self, size: int) -> None:
-        layer = [Node() for _ in range(size)]
-        self.nodes.extend(layer)
-        self.layers.append(layer)
+    def add_layer(self, size: int, label: str = "") -> None:
+        nodes = [Node() for _ in range(size)]
+        self.nodes.extend(nodes)
+        self.layers.append(Layer(nodes=nodes, label=label))
 
     def connect_sequential(self) -> None:
         if self.edges:
@@ -76,6 +81,6 @@ class LayeredGraph(Graph):
                 "connect_sequential() has already been called on this graph"
             )
         for curr, nxt in pairwise(self.layers):
-            for src in curr:
-                for dst in nxt:
+            for src in curr.nodes:
+                for dst in nxt.nodes:
                     self.edges.append(Edge(src, dst))

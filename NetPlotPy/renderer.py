@@ -3,10 +3,12 @@ import math
 import matplotlib.axes
 import matplotlib.pyplot as plt
 
-from .models import Edge, Graph, Node
+from .models import Edge, Graph, Layer, LayeredGraph, Node
 
 _MARGIN = 2.0
 _SCALE = 0.5  # inches per data unit
+_NODE_RADIUS = 0.4
+_LABEL_PADDING = 0.35
 
 
 def render(graph: Graph, path: str = "mlp_example.png") -> None:
@@ -25,15 +27,36 @@ def render(graph: Graph, path: str = "mlp_example.png") -> None:
     for edge in graph.edges:
         _render_edge(edge, ax)
 
+    if isinstance(graph, LayeredGraph):
+        for layer in graph.layers:
+            if layer.label:
+                _render_layer_label(layer, ax)
+
     _save(fig, path)
 
 
 def _render_node(node: Node, ax: matplotlib.axes.Axes) -> None:
-    _draw_node(ax, node.x, node.y, r=0.4, label=node.label)
+    _draw_node(ax, node.x, node.y, r=_NODE_RADIUS, label=node.label)
 
 
 def _render_edge(edge: Edge, ax: matplotlib.axes.Axes) -> None:
     _draw_arrow(ax, edge.src.x, edge.src.y, edge.dst.x, edge.dst.y)
+
+
+def _render_layer_label(layer: Layer, ax: matplotlib.axes.Axes) -> None:
+    x = layer.nodes[0].x
+    y_top = max(n.y for n in layer.nodes)
+    ax.text(
+        x,
+        y_top + _NODE_RADIUS + _LABEL_PADDING,
+        layer.label,
+        ha="center",
+        va="bottom",
+        fontsize=10,
+        fontfamily="monospace",
+        color="#333",
+        zorder=4,
+    )
 
 
 def _save(fig, path: str) -> None:

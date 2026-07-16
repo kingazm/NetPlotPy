@@ -26,7 +26,17 @@ class TestLayeredGraph:
         g.add_layer(3)
         assert len(g.nodes) == 3
         assert len(g.layers) == 1
-        assert len(g.layers[0]) == 3
+        assert len(g.layers[0].nodes) == 3
+
+    def test_add_layer_defaults_to_empty_label(self):
+        g = LayeredGraph()
+        g.add_layer(3)
+        assert g.layers[0].label == ""
+
+    def test_add_layer_stores_label(self):
+        g = LayeredGraph()
+        g.add_layer(3, label="Linear(3->3)")
+        assert g.layers[0].label == "Linear(3->3)"
 
     def test_add_multiple_layers_accumulates_nodes(self):
         g = LayeredGraph()
@@ -47,9 +57,9 @@ class TestLayeredGraph:
         g.add_layer(2)
         g.add_layer(2)
         g.connect_sequential()
-        for node in g.layers[0]:
+        for node in g.layers[0].nodes:
             assert any(e.src is node for e in g.edges)
-        for node in g.layers[1]:
+        for node in g.layers[1].nodes:
             assert any(e.dst is node for e in g.edges)
 
     def test_connect_sequential_raises_on_second_call(self):

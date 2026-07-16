@@ -14,7 +14,7 @@ class HierarchicalLayout:
 
     def apply(self, graph: LayeredGraph) -> None:
         for layer_idx, layer in enumerate(graph.layers):
-            n = len(layer)
-            for node_idx, node in enumerate(layer):
+            n = len(layer.nodes)
+            for node_idx, node in enumerate(layer.nodes):
                 node.x = layer_idx * self.x_spacing
                 node.y = (node_idx - (n - 1) / 2) * self.y_spacing

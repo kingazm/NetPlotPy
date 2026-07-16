@@ -14,7 +14,8 @@ def register_layer_parser(module_type: type[nn.Module], parser: LayerParser) -> 
 
 
 def _parse_linear(module: nn.Linear, graph: LayeredGraph) -> int:
-    graph.add_layer(module.in_features)
+    label = f"Linear({module.in_features}->{module.out_features})"
+    graph.add_layer(module.in_features, label=label)
     return module.out_features
 
 
