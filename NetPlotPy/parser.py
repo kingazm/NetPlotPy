@@ -1,5 +1,6 @@
 from collections.abc import Callable
 
+import torch.fx as fx
 import torch.nn as nn
 
 from .models import LayeredGraph
@@ -25,8 +26,16 @@ register_layer_parser(nn.Linear, _parse_linear)
 def parse(model: nn.Module) -> LayeredGraph:
     graph = LayeredGraph()
     output_size = 0
+    traced = fx.symbolic_trace(model)
+    modules_by_name = dict(model.named_modules())
 
-    for _, module in model.named_children():
+    call_order = [
+        modules_by_name[node.target]
+        for node in traced.graph.nodes
+        if node.op == "call_module"
+    ]
+
+    for module in call_order:
         module_type = type(module)
         if module_type not in _LAYER_PARSERS:
             raise ValueError(
