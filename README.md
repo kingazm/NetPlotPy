@@ -4,7 +4,7 @@ Visualize PyTorch neural networks as node graphs exported to PNG.
 
 ## Examples
 
-| `examples/001.py` — custom `nn.Module` | `examples/002.py` — `nn.Sequential` | `examples/004.py` — layer labels |
+| `examples/001.py` - custom `nn.Module` | `examples/002.py` - `nn.Sequential` | `examples/004.py` - layer labels for bigger layers |
 |---|---|---|
 | ![001 example](examples/001_example_graph.png) | ![002 example](examples/002_example_graph.png) | ![004 example](examples/004_example_graph.png) |
 
